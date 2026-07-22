@@ -1,0 +1,33 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Détail de l'étudiant{% endblock %}
+
+{% block body %}
+<h2>Détail de l'étudiant</h2>
+
+<table class="table table-bordered bg-white">
+    <tr>
+        <th>Nom</th>
+        <td>{{ etudiant.nom }}</td>
+    </tr>
+    <tr>
+        <th>Prénom</th>
+        <td>{{ etudiant.prenom }}</td>
+    </tr>
+    <tr>
+        <th>Email</th>
+        <td>{{ etudiant.email }}</td>
+    </tr>
+    <tr>
+        <th>Date de naissance</th>
+        <td>{{ etudiant.dateNaissance ? etudiant.dateNaissance|date('d/m/Y') : '' }}</td>
+    </tr>
+    <tr>
+        <th>Classe</th>
+        <td>{{ etudiant.classe }}</td>
+    </tr>
+</table>
+
+<a href="{{ path('etudiant_edit', {id: etudiant.id}) }}" class="btn btn-warning">Modifier</a>
+<a href="{{ path('etudiant_index') }}" class="btn btn-secondary">Retour à la liste</a>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier un étudiant{% endblock %}
+
+{% block body %}
+<h2>Modifier l'étudiant : {{ etudiant.nom }} {{ etudiant.prenom }}</h2>
+
+{{ include('etudiant/_form.html.twig') }}
+
+<a href="{{ path('etudiant_index') }}" class="btn btn-secondary mt-3">Retour à la liste</a>
+{% endblock %}
